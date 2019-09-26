@@ -18,4 +18,4 @@
 * [[Testing-Program]]
 * [API documentations](http://szaghi.github.io/FiNeR/index.html)
 
-* [[FAQ]]
+**[[FAQ]]**
