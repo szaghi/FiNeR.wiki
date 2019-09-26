@@ -18,7 +18,7 @@ FiNeR is a pure Fortran (KISS) library for IO of INI (config) files for modern (
 
 |   Motivations  |             Examples         |
 |----------------|------------------------------|
-|    [[About]]   | [[A Taste of FiNeR]] |
+|    [[About]]   | [[Taste]] |
 
 #### Main Topics
 
