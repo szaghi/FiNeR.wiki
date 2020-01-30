@@ -23,6 +23,8 @@ The most easy way to compile FiNeR is to use [FoBiS.py](https://github.com/szagh
 
 Consequently, it is strongly encouraged to install [FoBiS.py](https://github.com/szaghi/FoBiS#install) or a `Make` program (preferably GNU make http://www.gnu.org/software/make/).
 
+Adding FiNeR to your CMake project is also straightforward (see below).
+
 ### Compiling by means of FoBiS.py
 
 FoBiS.py is a KISS tool for automatic building of modern Fortran projects. Providing very few options, FoBiS.py is able to build almost automatically complex Fortran projects with cumbersome inter-modules dependency. This removes the necessity to write complex makefile. Moreover, providing a very simple options file (in the FoBiS.py nomenclature indicated as `fobos` file) FoBiS.py can substitute the (ab)use of makefile for other project stuffs (build documentations, make project archive, etc...). FiNeR is shipped with a fobos file that can build the library in both _static_ and _shared_ forms and also build the `Test_Driver` program. The provided fobos file has several building modes.
@@ -109,3 +111,25 @@ The rules should be self-explicative.
 ### Compiling by means of makefile
 
 No makefile is provided. However it can be easily written by hand or with the help of FoBiS.py :smile:
+
+### Compiling by means of CMake
+
+```
+ git clone git@github.com:szaghi/FiNeR.git --recursive
+ cd FiNeR/
+ cmake .
+ make
+ ctest .
+```
+
+To use if from existing CMake project put 
+```
+add_subdirectory(FiNeR)
+```
+to `CMakeLists.txt` in the same directory with a recursive clone of FiNeR. To link it put
+
+```
+target_link_libraries(your_target FiNeR::FiNeR)
+```
+
+to the target related `CMakeLists.txt` (it can be the same one, or in some other directory, when both FiNeR and your target are add_subdirectory() chained from some root `CMakeLists.txt`)
